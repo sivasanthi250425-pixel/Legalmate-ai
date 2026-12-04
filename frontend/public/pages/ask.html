@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask a Legal Question — LegalMate AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DE237D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FCE7F3',
+        'on-primary-container': '#831843',
+        'secondary': '#A21459',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCE7F3',
+        'on-secondary-container': '#831843',
+        'accent': '#FFE4F0',
+        'on-accent': '#500724',
+        'accent-container': '#FCE7F3',
+        'on-accent-container': '#831843',
+        'surface': '#F8FAFC',
+        'on-surface': '#202B38',
+        'surface-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E9EEF4',
+        'surface-container-high': '#DCE4EE',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Educational Notice Bar -->
+    <div class="bg-primary text-on-primary py-2 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p class="font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">info</span>
+          <span>Educational Rule-Based Expert System Demo — Illustrative legal FAQs only, not certified legal advice.</span>
+        </p>
+        <a href="/pages/about.html" class="font-label text-label-md text-on-primary hover:underline">Read Full Disclaimer</a>
+      </div>
+    </div>
+
+    <!-- Shared Navigation Header -->
+    <header class="bg-surface-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary" aria-hidden="true">balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary leading-none">LegalMate AI</span>
+            <span class="font-label text-label-md text-on-surface-variant leading-none mt-1">Rule-Based Advisory</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+          <a href="/pages/dashboard.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Dashboard</a>
+          <a href="/pages/faqs.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">FAQ Explorer</a>
+          <a href="/pages/ask.html" aria-current="page" class="px-3 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">Ask Question</a>
+          <a href="/pages/knowledge-base.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Knowledge Base</a>
+          <a href="/pages/admin.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Admin</a>
+          <a href="/pages/about.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/pages/ask.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Ask a Question</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface-lowest px-4 py-3">
+        <div class="flex flex-col gap-1">
+          <a href="/" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Home</a>
+          <a href="/pages/dashboard.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Dashboard</a>
+          <a href="/pages/faqs.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">FAQ Explorer</a>
+          <a href="/pages/ask.html" aria-current="page" class="px-3 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">Ask Question</a>
+          <a href="/pages/knowledge-base.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Knowledge Base</a>
+          <a href="/pages/admin.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Admin</a>
+          <a href="/pages/about.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">About &amp; Disclaimer</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 py-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+
+        <!-- Breadcrumbs & Title -->
+        <div class="flex flex-col gap-2">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md text-on-surface-variant">
+            <a href="/pages/dashboard.html" class="hover:text-secondary">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-secondary font-semibold">Ask a Legal Question</span>
+          </nav>
+          <h1 class="font-headline text-headline-lg text-secondary">Ask a Legal Question</h1>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Describe your situation in plain language. The expert system extracts key facts and evaluates them against predefined IF-THEN rules.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Question Form -->
+          <section class="lg:col-span-7 bg-surface-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-5">
+            <form id="question-form" class="flex flex-col gap-5" novalidate>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Legal Category</span>
+                <select id="category-select" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary-container">
+                  <option value="Consumer Rights">Consumer Rights</option>
+                  <option value="Cyber Crime Awareness">Cyber Crime Awareness</option>
+                  <option value="Employment and Labour Basics">Employment and Labour Basics</option>
+                  <option value="Family Law Awareness">Family Law Awareness</option>
+                  <option value="Property and Rental Basics">Property and Rental Basics</option>
+                  <option value="Fundamental Rights">Fundamental Rights</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Your Question</span>
+                <textarea id="question-input" rows="5" placeholder="Describe your legal question (e.g., I purchased a defective laptop and the seller refuses to repair or refund it)..." class="w-full rounded border border-outline-variant bg-surface p-3.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary-container">I purchased a defective product and the seller refuses to address my complaint or issue a refund.</textarea>
+                <span id="question-error" role="alert" class="hidden font-label text-label-md text-error">Please enter a legal question before running rule analysis.</span>
+              </label>
+
+              <!-- Example Questions -->
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface-variant">Try an illustrative example question:</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-cat="Consumer Rights" data-q="I purchased a defective product and the seller refuses to address my complaint or issue a refund." class="example-btn px-3 py-1.5 rounded-full bg-surface-container text-secondary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    Defective product refusal
+                  </button>
+                  <button type="button" data-cat="Property and Rental Basics" data-q="My landlord is withholding my security deposit without listing any property damages." class="example-btn px-3 py-1.5 rounded-full bg-surface-container text-secondary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    Withheld security deposit
+                  </button>
+                  <button type="button" data-cat="Cyber Crime Awareness" data-q="Someone made an unauthorized UPI transfer after sending me a fake KYC link." class="example-btn px-3 py-1.5 rounded-full bg-surface-container text-secondary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    Unauthorized UPI scam
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <span class="font-label text-label-md text-on-surface-variant">Deterministic rule evaluation (FastAPI-ready)</span>
+                <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rule</span>
+                  <span data-design-text-token="label-lg">Submit Question</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Deterministic Processing State Panel -->
+          <aside class="lg:col-span-5 bg-surface-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h2 class="font-title text-title-lg text-secondary">Inference Engine Pipeline</h2>
+              <span id="engine-status" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Rule Matched</span>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface-variant">
+              When submitted, the expert system executes four deterministic stages before displaying the explainable result:
+            </p>
+
+            <ol class="flex flex-col gap-3">
+              <li class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-success mt-0.5" aria-hidden="true">check_circle</span>
+                <div>
+                  <span class="font-title text-title-md text-secondary block">1. Question Analysis</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Tokenizes input and confirms domain scope (<span class="font-medium text-on-surface">Consumer Rights</span>).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-success mt-0.5" aria-hidden="true">check_circle</span>
+                <div>
+                  <span class="font-title text-title-md text-secondary block">2. Fact Identification</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Extracts <span class="font-mono text-mono-sm">defective_product</span> and <span class="font-mono text-mono-sm">seller_refusal</span>.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-success mt-0.5" aria-hidden="true">check_circle</span>
+                <div>
+                  <span class="font-title text-title-md text-secondary block">3. Rule Matching</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Matches Knowledge Base <span class="font-mono text-mono-sm">RULE-CR-01</span>.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-success mt-0.5" aria-hidden="true">check_circle</span>
+                <div>
+                  <span class="font-title text-title-md text-secondary block">4. Answer Generation</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Assembles educational guidance &amp; trace explanation.</span>
+                </div>
+              </li>
+            </ol>
+
+            <a href="/pages/results.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-lowest text-secondary border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View Expert System Results</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-primary text-on-primary border-t border-outline-variant py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="font-headline text-title-md text-on-primary">LegalMate AI — Educational Rule-Based Legal FAQ System</span>
+          <a href="/pages/about.html" class="font-label text-label-md text-on-primary hover:underline">About &amp; Legal Disclaimer</a>
+        </div>
+        <p class="font-body text-body-md text-on-primary">
+          Disclaimer: All legal examples, rules, and FAQ responses are illustrative academic demonstrations requiring independent verification and do not constitute legal advice.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    const qInput = document.getElementById('question-input');
+    const catSelect = document.getElementById('category-select');
+    const qError = document.getElementById('question-error');
+
+    document.querySelectorAll('.example-btn').forEach(ex => {
+      ex.addEventListener('click', () => {
+        qInput.value = ex.dataset.q;
+        catSelect.value = ex.dataset.cat;
+        qError.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('question-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!qInput.value.trim()) {
+        qError.classList.remove('hidden');
+        qInput.focus();
+        return;
+      }
+      qError.classList.add('hidden');
+      window.location.href = '/pages/results.html';
+    });
+  </script>
+
+
+<script src="/app.js"></script>
+</body></html>
+

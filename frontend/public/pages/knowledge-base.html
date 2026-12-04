@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Base &amp; Rule Explorer — LegalMate AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DE237D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FCE7F3',
+        'on-primary-container': '#831843',
+        'secondary': '#A21459',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCE7F3',
+        'on-secondary-container': '#831843',
+        'accent': '#FFE4F0',
+        'on-accent': '#500724',
+        'accent-container': '#FCE7F3',
+        'on-accent-container': '#831843',
+        'surface': '#F8FAFC',
+        'on-surface': '#202B38',
+        'surface-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E9EEF4',
+        'surface-container-high': '#DCE4EE',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Educational Notice Bar -->
+    <div class="bg-primary text-on-primary py-2 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p class="font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">info</span>
+          <span>Educational Rule-Based Expert System Demo — Illustrative legal FAQs only, not certified legal advice.</span>
+        </p>
+        <a href="/pages/about.html" class="font-label text-label-md text-on-primary hover:underline">Read Full Disclaimer</a>
+      </div>
+    </div>
+
+    <!-- Shared Navigation Header -->
+    <header class="bg-surface-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary" aria-hidden="true">balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary leading-none">LegalMate AI</span>
+            <span class="font-label text-label-md text-on-surface-variant leading-none mt-1">Rule-Based Advisory</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+          <a href="/pages/dashboard.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Dashboard</a>
+          <a href="/pages/faqs.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">FAQ Explorer</a>
+          <a href="/pages/ask.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Ask Question</a>
+          <a href="/pages/knowledge-base.html" aria-current="page" class="px-3 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">Knowledge Base</a>
+          <a href="/pages/admin.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Admin</a>
+          <a href="/pages/about.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/pages/ask.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Ask a Question</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface-lowest px-4 py-3">
+        <div class="flex flex-col gap-1">
+          <a href="/" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Home</a>
+          <a href="/pages/dashboard.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Dashboard</a>
+          <a href="/pages/faqs.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">FAQ Explorer</a>
+          <a href="/pages/ask.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Ask Question</a>
+          <a href="/pages/knowledge-base.html" aria-current="page" class="px-3 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">Knowledge Base</a>
+          <a href="/pages/admin.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Admin</a>
+          <a href="/pages/about.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">About &amp; Disclaimer</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
+
+        <!-- Breadcrumbs & Header -->
+        <div class="flex flex-col gap-2">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md text-on-surface-variant">
+            <a href="/pages/dashboard.html" class="hover:text-secondary">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-secondary font-semibold">Knowledge Base &amp; Rule Explorer</span>
+          </nav>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-headline text-headline-lg text-secondary">Knowledge Base &amp; Rule Explorer</h1>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">
+                Inspect the deterministic IF-THEN production rules evaluated by the LegalMate AI inference engine.
+              </p>
+            </div>
+            <a href="/pages/admin.html" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface-lowest text-secondary font-label text-label-lg hover:bg-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span>Manage Rules in Admin</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Prominent Educational Notice Banner -->
+        <div class="bg-accent-container border border-accent rounded-lg p-4 flex items-start gap-3 text-on-accent-container">
+          <span class="material-symbols-outlined text-title-lg mt-0.5" aria-hidden="true">verified</span>
+          <p class="font-body text-body-md">
+            <strong>Educational Examples Only:</strong> All sample rules below are illustrative knowledge-base demonstrations for academic study and are <strong>not verified legal advice</strong>.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 shadow-sm flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-outline pointer-events-none" aria-hidden="true">search</span>
+            <input id="rule-search" type="search" placeholder="Search by Rule ID, IF condition, or description..." class="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary-container">
+          </div>
+          <select id="rule-cat" aria-label="Filter by category" class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+            <option value="all">All Categories</option>
+            <option value="Consumer Rights">Consumer Rights</option>
+            <option value="Cyber Crime Awareness">Cyber Crime Awareness</option>
+            <option value="Employment and Labour Basics">Employment and Labour Basics</option>
+            <option value="Property and Rental Basics">Property and Rental Basics</option>
+            <option value="Family Law Awareness">Family Law Awareness</option>
+          </select>
+          <select id="rule-status" aria-label="Filter by status" class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+            <option value="all">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <!-- Rules Table -->
+        <div class="w-full overflow-x-auto">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Rule ID</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Legal Category</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">IF Condition</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">THEN Action</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Rule Description</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+                </tr>
+              </thead>
+              <tbody id="rules-tbody" class="divide-y divide-outline-variant">
+                <tr class="rule-row hover:bg-surface-container-low" data-cat="Consumer Rights" data-status="Active">
+                  <td class="px-4 py-4 font-mono text-mono-md text-secondary whitespace-nowrap">RULE-CR-01</td>
+                  <td class="px-4 py-4 font-label text-label-md text-secondary">Consumer Rights</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-on-surface">IF a customer purchases a defective product AND the seller refuses to address the complaint</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-secondary">THEN display general consumer grievance information and relevant complaint channels.</td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Guides buyers on documenting defective goods and escalating unresolved seller refusals.</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span>
+                  </td>
+                </tr>
+
+                <tr class="rule-row hover:bg-surface-container-low" data-cat="Cyber Crime Awareness" data-status="Active">
+                  <td class="px-4 py-4 font-mono text-mono-md text-secondary whitespace-nowrap">RULE-CC-02</td>
+                  <td class="px-4 py-4 font-label text-label-md text-secondary">Cyber Crime Awareness</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-on-surface">IF unauthorized financial transaction occurs AND phishing link was clicked</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-secondary">THEN display immediate bank freeze steps and cyber crime portal awareness.</td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Provides time-sensitive educational awareness for digital payment fraud.</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span>
+                  </td>
+                </tr>
+
+                <tr class="rule-row hover:bg-surface-container-low" data-cat="Employment and Labour Basics" data-status="Active">
+                  <td class="px-4 py-4 font-mono text-mono-md text-secondary whitespace-nowrap">RULE-EL-03</td>
+                  <td class="px-4 py-4 font-label text-label-md text-secondary">Employment and Labour Basics</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-on-surface">IF employee completed notice period AND final salary is unpaid</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-secondary">THEN display general wage settlement documentation and labour office guidance.</td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Covers basic documentation needed when salary settlement is delayed.</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span>
+                  </td>
+                </tr>
+
+                <tr class="rule-row hover:bg-surface-container-low" data-cat="Property and Rental Basics" data-status="Active">
+                  <td class="px-4 py-4 font-mono text-mono-md text-secondary whitespace-nowrap">RULE-PR-04</td>
+                  <td class="px-4 py-4 font-label text-label-md text-secondary">Property and Rental Basics</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-on-surface">IF tenancy ended without damage AND landlord withholds security deposit</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-secondary">THEN display lease review steps and itemized demand letter awareness.</td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Explains standard tenant record-keeping for security deposit disputes.</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span>
+                  </td>
+                </tr>
+
+                <tr class="rule-row hover:bg-surface-container-low" data-cat="Family Law Awareness" data-status="Inactive">
+                  <td class="px-4 py-4 font-mono text-mono-md text-secondary whitespace-nowrap">RULE-FL-05</td>
+                  <td class="px-4 py-4 font-label text-label-md text-secondary">Family Law Awareness</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-on-surface">IF user asks about marriage certificate AND registration timeline</td>
+                  <td class="px-4 py-4 font-mono text-mono-sm text-secondary">THEN display general civil registration overview (draft under review).</td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Draft educational rule pending faculty review before activation.</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md">Inactive</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-primary text-on-primary border-t border-outline-variant py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="font-headline text-title-md text-on-primary">LegalMate AI — Educational Rule-Based Legal FAQ System</span>
+          <a href="/pages/about.html" class="font-label text-label-md text-on-primary hover:underline">About &amp; Legal Disclaimer</a>
+        </div>
+        <p class="font-body text-body-md text-on-primary">
+          Disclaimer: All legal examples, rules, and FAQ responses are illustrative academic demonstrations requiring independent verification and do not constitute legal advice.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    const rSearch = document.getElementById('rule-search');
+    const rCat = document.getElementById('rule-cat');
+    const rStatus = document.getElementById('rule-status');
+    const rows = document.querySelectorAll('.rule-row');
+
+    function filterRules() {
+      const q = (rSearch.value || '').toLowerCase().trim();
+      const cat = rCat.value;
+      const st = rStatus.value;
+      rows.forEach(row => {
+        const matchQ = !q || row.textContent.toLowerCase().includes(q);
+        const matchCat = cat === 'all' || row.dataset.cat === cat;
+        const matchSt = st === 'all' || row.dataset.status === st;
+        row.classList.toggle('hidden', !(matchQ && matchCat && matchSt));
+      });
+    }
+
+    [rSearch, rCat, rStatus].forEach(el => {
+      if (el) el.addEventListener('input', filterRules);
+    });
+  </script>
+
+
+<script src="/app.js"></script>
+</body></html>
+

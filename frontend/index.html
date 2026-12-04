@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LegalMate AI — Understand Your Legal Rights with Confidence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DE237D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FCE7F3',
+        'on-primary-container': '#831843',
+        'secondary': '#A21459',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCE7F3',
+        'on-secondary-container': '#831843',
+        'accent': '#FFE4F0',
+        'on-accent': '#500724',
+        'accent-container': '#FCE7F3',
+        'on-accent-container': '#831843',
+        'surface': '#F8FAFC',
+        'on-surface': '#202B38',
+        'surface-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E9EEF4',
+        'surface-container-high': '#DCE4EE',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Educational Notice Bar -->
+    <div class="bg-primary text-on-primary py-2 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p class="font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">info</span>
+          <span>Educational Rule-Based Expert System Demo — Illustrative legal FAQs only, not certified legal advice.</span>
+        </p>
+        <a href="/pages/about.html" class="font-label text-label-md text-on-primary hover:underline">Read Full Disclaimer</a>
+      </div>
+    </div>
+
+    <!-- Shared Navigation Header -->
+    <header class="bg-surface-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary" aria-hidden="true">balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary leading-none">LegalMate AI</span>
+            <span class="font-label text-label-md text-on-surface-variant leading-none mt-1">Rule-Based Advisory</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+          <a href="/pages/dashboard.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Dashboard</a>
+          <a href="/pages/faqs.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">FAQ Explorer</a>
+          <a href="/pages/ask.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Ask Question</a>
+          <a href="/pages/knowledge-base.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Knowledge Base</a>
+          <a href="/pages/admin.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">Admin</a>
+          <a href="/pages/about.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/pages/ask.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Ask a Question</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface-lowest px-4 py-3">
+        <div class="flex flex-col gap-1">
+          <a href="/" class="px-3 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">Home</a>
+          <a href="/pages/dashboard.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Dashboard</a>
+          <a href="/pages/faqs.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">FAQ Explorer</a>
+          <a href="/pages/ask.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Ask Question</a>
+          <a href="/pages/knowledge-base.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Knowledge Base</a>
+          <a href="/pages/admin.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">Admin</a>
+          <a href="/pages/about.html" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">About &amp; Disclaimer</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-surface-lowest border-b border-outline-variant py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-accent-container text-on-accent-container border border-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Deterministic IF-THEN Expert System</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-secondary text-balance">
+              Understand Your Legal Rights with Confidence
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              LegalMate AI is an educational legal FAQ advisory platform powered by a transparent, rule-based expert system. Select a legal category, submit a plain-language question, and inspect the exact IF-THEN rules and extracted facts behind every answer.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="/pages/faqs.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Legal FAQs</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface-lowest text-secondary border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schema</span>
+                <span data-design-text-token="label-lg">How It Works</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Deterministic Rule Trace Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">verified_user</span>
+                  <span class="font-title text-title-md text-secondary">Sample Rule Evaluation</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container">RULE-CR-01</span>
+              </div>
+
+              <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+                <div>
+                  <span class="font-label text-label-md text-on-surface-variant">Sample Question</span>
+                  <p class="font-body text-body-md text-on-surface mt-0.5">
+                    &#34;I bought a defective laptop and the seller refuses to repair or replace it.&#34;
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-mono text-mono-sm px-2 py-1 rounded bg-surface-container text-secondary">fact: defective_product</span>
+                  <span class="font-mono text-mono-sm px-2 py-1 rounded bg-surface-container text-secondary">fact: seller_refusal</span>
+                </div>
+                <div class="bg-primary-container text-on-primary-container rounded p-3">
+                  <span class="font-mono text-mono-sm block font-semibold">IF defective_product AND seller_refusal</span>
+                  <span class="font-mono text-mono-sm block mt-1">THEN display consumer grievance channels</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span class="font-label text-label-md">No generative LLM • 100% traceable</span>
+                <a href="/pages/results.html" class="font-label text-label-md text-secondary hover:underline">View Full Result →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core AI Concept: Visual Flow Diagram -->
+      <section id="how-it-works" class="py-12 lg:py-16 bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-secondary mb-2">How the Rule-Based Expert System Works</h2>
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Unlike open-ended chatbots, LegalMate AI follows a deterministic six-stage inference pipeline so every answer can be audited against explicit rules.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            <!-- Step 1 -->
+            <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+                </span>
+                <span class="material-symbols-outlined text-outline hidden lg:inline" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-secondary">1. User Question</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Plain-language query &amp; selected category.</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                </span>
+                <span class="material-symbols-outlined text-outline hidden lg:inline" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-secondary">2. Fact Extraction</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Identifies key conditions and domain facts.</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                </span>
+                <span class="material-symbols-outlined text-outline hidden lg:inline" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-secondary">3. Knowledge Base</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Structured repository of IF-THEN legal rules.</p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rule</span>
+                </span>
+                <span class="material-symbols-outlined text-outline hidden lg:inline" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-secondary">4. Rule Matching</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Evaluates extracted facts against conditions.</p>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="bg-surface-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings_suggest</span>
+                </span>
+                <span class="material-symbols-outlined text-outline hidden lg:inline" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-secondary">5. Inference Engine</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Selects the highest-specificity matching rule.</p>
+              </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="bg-primary text-on-primary border border-primary rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-on-primary">6. Explainable Answer</h3>
+                <p class="font-body text-body-md text-on-primary mt-1">Displays FAQ guidance plus full rule trace.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Cards -->
+      <section class="py-12 lg:py-16 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+          <div>
+            <h2 class="font-headline text-headline-lg text-secondary mb-2">Built for Clarity and Academic Rigor</h2>
+            <p class="font-body text-body-lg text-on-surface-variant">Designed for students, citizens, and learners seeking structured legal awareness.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Feature 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-lowest border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-3 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Rule-Based Answers</h3>
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">gavel</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Every advisory response comes from deterministic IF-THEN rules stored in a structured knowledge base.
+              </p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-lowest border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-3 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Explainable Decisions</h3>
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">visibility</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                See the exact extracted facts, matched rule ID, and reasoning path behind every answer generated.
+              </p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-lowest border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-3 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Legal Awareness</h3>
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">school</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Covers everyday consumer, cyber, workplace, rental, family, and fundamental rights in plain language.
+              </p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-lowest border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-3 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Easy Navigation</h3>
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">explore</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Browse curated FAQs by category, test sample queries, or inspect the full rule table in one click.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer with Legal Disclaimer -->
+    <footer class="bg-primary text-on-primary border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-secondary pb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-on-primary" aria-hidden="true">balance</span>
+            <span class="font-headline text-title-lg text-on-primary">LegalMate AI</span>
+          </div>
+          <div class="flex flex-wrap gap-4 font-label text-label-md text-on-primary">
+            <a href="/pages/dashboard.html" class="hover:text-on-primary">Dashboard</a>
+            <a href="/pages/faqs.html" class="hover:text-on-primary">FAQ Explorer</a>
+            <a href="/pages/ask.html" class="hover:text-on-primary">Ask Question</a>
+            <a href="/pages/knowledge-base.html" class="hover:text-on-primary">Knowledge Base</a>
+            <a href="/pages/admin.html" class="hover:text-on-primary">Admin</a>
+            <a href="/pages/about.html" class="hover:text-on-primary">About &amp; Disclaimer</a>
+          </div>
+        </div>
+        <div class="bg-secondary/30 border border-secondary rounded-lg p-4">
+          <p class="font-body text-body-md text-on-primary">
+            <strong class="text-on-primary font-semibold">Educational Legal Disclaimer:</strong> LegalMate AI is an academic rule-based expert system prototype designed for educational legal awareness. All rules, FAQs, and advisory outputs shown are illustrative examples and do not constitute formal legal advice. Always consult a qualified legal professional for real legal matters.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+  </script>
+
+
+<script src="/app.js"></script>
+</body></html>
+
